@@ -1,0 +1,4 @@
+requests>=2.25.0
+python-dateutil>=2.8.0
+tzlocal>=2.1.0
+tzdata>=2020.1

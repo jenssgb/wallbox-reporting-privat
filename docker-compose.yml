@@ -1,0 +1,47 @@
+services:
+  reporter:
+    build:
+      context: .
+      dockerfile: report-app/Dockerfile
+    restart: unless-stopped
+    volumes:
+      #- ./report-app:/app
+      - /root/report-exports:/app/reports 
+      - ./report-app/config.py:/app/config.py  # Mount config.py
+      - /root/report-exports/logs/cron.log:/app/logs/cron.log  # Mount cron log file
+      - /root/report-exports/logs/cron_env.log:/app/logs/cron_env.log  # Mount cron environment log file
+      - /root/report-exports/logs/report_debug.log:/app/logs/report_debug.log  # Mount report debug log file
+      - /root/reporter-docker/ha-price-app/data:/price_csv  # Mount price data directory
+    networks:
+      - steve_default
+
+  flask-app:
+    build:
+      context: .
+      dockerfile: web-app/Dockerfile
+    restart: unless-stopped
+    volumes:
+      #- ./web-app:/app
+      - /root/report-exports:/app/reports 
+      - ./report-app/report.py:/app/report.py
+      - ./report-app/config.py:/app/config.py  # Mount config.py
+      - /root/reporter-docker/ha-price-app/data:/price_csv  # Mount price data directory
+    ports:
+      - "5001:5001"
+    networks:
+      - steve_default
+
+  ha-price-app:
+    build:
+      context: .
+      dockerfile: ha-price-app/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./ha-price-app:/app
+      - /root/reporter-docker/ha-price-app/data:/price_csv  # Mount price data directory mit CSV-Dateien
+    networks:
+      - steve_default
+
+networks:
+  steve_default:
+    external: true

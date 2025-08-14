@@ -1,0 +1,9 @@
+fpdf
+requests
+pytz
+pandas
+openpyxl
+FPDF
+Flask
+tibber.py
+asyncio

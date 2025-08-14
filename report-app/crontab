@@ -1,0 +1,7 @@
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Run the report script at 23:55 on the last day of each month
+55 23 28-31 * * [ "$(date +\%d -d tomorrow)" == "01" ] && /usr/local/bin/python3 /app/report.py >> /app/logs/cron.log 2>&1
+
+# Log environment variables for debugging
+* * * * * env >> /app/logs/cron_env.log 2>&1

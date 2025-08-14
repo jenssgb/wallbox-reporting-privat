@@ -1,0 +1,17 @@
+# —— Home Assistant Basis-URL (ohne abschließenden Slash)
+HA_URL="${HA_URL:-http://192.168.20.15:8123}"
+
+# —— Dein Long-Lived Access Token
+HA_TOKEN="${HA_TOKEN:-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI5ODQ3YzcyMjQ0NWE0OTBmYjViNzljY2FmMzM2MTcyYiIsImlhdCI6MTc0NjcwMzUyMCwiZXhwIjoyMDYyMDYzNTIwfQ.dCGwpNZ8gcmFAwZaB9PMmlr2VSNfFn5Gb9t-V2ZwrZo}"
+
+# —— Sensor-Entity für den Strompreis (erstes Argument, ansonsten Default)
+SENSOR="${1:-sensor.knutgenstr_12_strompreis}"
+
+
+
+    config = {
+        "HA_URL": "http://192.168.20.15:8123",
+        "HA_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI5ODQ3YzcyMjQ0NWE0OTBmYjViNzljY2FmMzM2MTcyYiIsImlhdCI6MTc0NjcwMzUyMCwiZXhwIjoyMDYyMDYzNTIwfQ.dCGwpNZ8gcmFAwZaB9PMmlr2VSNfFn5Gb9t-V2ZwrZo",
+        "SENSOR": "sensor.knutgenstr_12_strompreis"
+
+        
